@@ -1,0 +1,25 @@
+{% extends "_layout.html" %}
+
+{% block content %}
+
+  <div class="row">
+    <div class="col s12 m6">
+      <div class="card blue darken-1">
+        <div class="card-content white-text">
+          {% if error_message is None %}
+            <span class="card-title">{{ title }} - {{ date }}</span>
+            <p>Registered Emails:</p>
+            <ul>
+              {% for email in emails %}
+                <li>{{ email }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <span class="card-title">Error: {{ error_message }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock content %}

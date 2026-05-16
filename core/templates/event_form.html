@@ -1,0 +1,79 @@
+{% extends "_layout.html" %} 
+{% load static %}
+
+{% block content %}
+
+<form action="{% url 'event_success' %}" method="post" novalidate>
+  {% csrf_token %}
+  
+  {{ email_formset.management_form }}
+
+  <div class="container">
+    <div class="row">
+      <div class="col m12">
+        <div class="card-panel">
+          <div class="row">
+            
+            <div class="input-field col s12">
+              {{ event_form.title_form }}
+              {{ event_form.title_form.label_tag }}
+              {% if event_form.title_form.errors %}
+      <span class="helper-text red-text">
+        {{ event_form.title_form.errors.0 }}
+      </span>
+    {% endif %}
+            </div>
+
+            <div class="input-field col s12">
+              {{ event_form.date_form }}
+              {{ event_form.date_form.label_tag }}
+              {% if event_form.date_form.errors %}
+      <span class="helper-text red-text">
+        {{ event_form.date_form.errors.0 }}
+      </span>
+    {% endif %}
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col m12">
+        <div class="card-panel">
+          
+          <div class="row">
+            <div id="formset-container">
+                {% for form in email_formset %}
+                    <div class="email-form-row input-field col s12">
+                        {{ form.email }}
+                        {{ form.email.label_tag }}
+                        {% if form.email.errors %}
+      <span class="helper-text red-text">
+        {{ form.email.errors.0 }}
+      </span>
+    {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col s12">
+              <button type="button" id="add-email-btn" class="btn blue"><i class="material-icons">add</i>Add email</button>
+              <button type="submit" class="btn green right"><i class="material-icons">check</i>Create event</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+</form>
+
+<script type="text/javascript" src="{% static 'js/index.js' %}"></script>
+{% endblock content %}
